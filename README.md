@@ -1,5 +1,7 @@
 # customer-message-router
-Routes bank customer messages to the right team (77 categories). TF-IDF + SVM, cross-validation, error analysis, LLM comparison.
+## Problem
+This project automatically sorts customer messages received by a bank into 77 categories, so each one reaches the right department. A misrouted message means slow replies and unhappy customers, and for urgent issues like a stolen card, real financial risk.
+
 ## Data
 Banking77 dataset: ~10,000 training messages and ~3,000 test messages across 77 categories.
 
@@ -19,7 +21,7 @@ Banking77 dataset: ~10,000 training messages and ~3,000 test messages across 77 
 - Dumb baseline (random guess among 77): **1.3%**
 - **SVM on the unseen test set: 89.5%**, close to CV, so the result is reliable
 
-- ## What I found
+ ## What I found
 - Weakest categories: fiat_currency_support (70%) and virtual_card_not_working (70%).
 - Most confused pairs:
   - virtual_card_not_working → get_disposable_virtual_card (5 times)
