@@ -36,11 +36,16 @@ Tested Gemini (zero-shot, no training examples) against SVM on the same 100 test
 
 
 ## Business recommendation
-Use a hybrid (cascade) system:
-1. SVM routes every message first (fast and free, 89% accurate).
-2. If SVM's confidence is low, pass the message to an LLM for a second opinion.
-3. If both are unsure, or the issue is high-risk (e.g. a stolen card), send it to a human.
+Use a hybrid (cascade) system, backed by a confidence test:
 
-## Next steps
-- Few-shot prompting: give Gemini a few labelled examples per category so it learns this bank's conventions.
-- Merge or redefine overlapping categories (e.g. the transfer and identity groups) to reduce label confusion.
+I measured SVM's confidence as the gap between its top two category scores.
+| Group | Messages | Accuracy |
+|---|---|---|
+| Least confident 15% | 462 | 51.3% |
+| Remaining 85% | 2,618 | 96.3% |
+
+The least confident 15% of messages contain about 70% of all errors.
+Sending only those to a human (or an LLM for a second opinion) raises
+overall accuracy from 89.5% to about 97%.
+
+Risky categories (e.g. a stolen card) should always go to a human.
