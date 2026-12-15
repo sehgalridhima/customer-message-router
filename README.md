@@ -49,3 +49,7 @@ Sending only those to a human (or an LLM for a second opinion) raises
 overall accuracy from 89.5% to about 97%.
 
 Risky categories (e.g. a stolen card) should always go to a human.
+
+## Next steps
+- Few-shot prompting: give Gemini a few labelled examples per category so it learns this bank's conventions.
+- Merge or redefine overlapping categories (e.g. the transfer and identity groups) to reduce label confusion.
